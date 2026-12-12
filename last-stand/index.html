@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Last Stand</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <canvas id="game"></canvas>
+
+  <!-- HUD -->
+  <div id="hud" class="hud">
+    <div class="hud-left">
+      <div id="hp-box" class="hp-box">
+        <div class="label">HULL</div>
+        <div class="bar hp"><div id="hp-fill" class="fill"></div><span id="hp-text" class="bar-text">100 / 100</span></div>
+      </div>
+      <div class="xp-row">
+        <span id="lvl" class="lvl">LV 1</span>
+        <div class="bar xp"><div id="xp-fill" class="fill"></div><span id="xp-text" class="bar-text small">0 / 100 XP</span></div>
+      </div>
+    </div>
+    <div class="hud-center">
+      <div id="bossbar" class="bossbar">
+        <div class="boss-name">THE OVERSEER</div>
+        <div class="bar boss"><div id="boss-fill" class="fill"></div></div>
+      </div>
+      <div id="countdown" class="countdown"></div>
+    </div>
+    <div class="hud-right">
+      <div class="stat"><span class="label">WAVE</span><span id="wave" class="val">–</span></div>
+      <div class="stat"><span class="label">HOSTILES</span><span id="enemies" class="val">–</span></div>
+      <div class="stat"><span class="label">SCORE</span><span id="score" class="val">0</span></div>
+      <div class="stat"><span class="label">TIME</span><span id="time" class="val">0:00</span></div>
+    </div>
+    <div id="dash" class="dash ready"><div class="dash-inner"><span class="dash-key">SPACE</span><span id="dash-label">READY</span></div></div>
+  </div>
+
+  <div id="banner" class="banner"><div id="banner-title" class="banner-title"></div><div id="banner-sub" class="banner-sub"></div></div>
+
+  <!-- Main menu -->
+  <section id="menu" class="screen">
+    <div class="panel menu-panel">
+      <h1 class="title" data-text="LAST STAND">LAST STAND</h1>
+      <p class="tagline">Hold the arena. Survive endless waves of hostile machines, level up your gunship and face the Overseer every fifth wave.</p>
+      <button class="btn primary" data-action="play">Play</button>
+      <div class="controls">
+        <div><kbd>W A S D</kbd> / <kbd>Arrows</kbd><span>Move</span></div>
+        <div><kbd>Mouse</kbd><span>Aim</span></div>
+        <div><kbd>LMB</kbd> hold<span>Fire</span></div>
+        <div><kbd>Space</kbd><span>Dash (invulnerable)</span></div>
+        <div><kbd>Esc</kbd><span>Pause</span></div>
+        <div><kbd>M</kbd><span>Toggle sound</span></div>
+      </div>
+      <div class="best"><span class="label">BEST</span> <span id="menu-best">No record yet</span></div>
+      <div class="row">
+        <button class="btn small" data-action="sound">Sound: On</button>
+        <button class="btn small" data-action="shake">Screen Shake: On</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pause -->
+  <section id="pause" class="screen">
+    <div class="panel narrow">
+      <h2>PAUSED</h2>
+      <button class="btn primary" data-action="resume">Resume</button>
+      <button class="btn" data-action="restart">Restart</button>
+      <button class="btn" data-action="menu">Main Menu</button>
+      <button class="btn small" data-action="sound">Sound: On</button>
+    </div>
+  </section>
+
+  <!-- Level up -->
+  <section id="levelup" class="screen">
+    <div class="levelup-wrap">
+      <h2 class="glow">LEVEL UP</h2>
+      <p class="sub">Level <span id="lvl-num">2</span> — choose one upgrade <span class="hint">(click or press 1–3)</span></p>
+      <div id="cards" class="cards"></div>
+    </div>
+  </section>
+
+  <!-- Game over -->
+  <section id="gameover" class="screen">
+    <div class="panel">
+      <h2 class="danger">SIGNAL LOST</h2>
+      <div id="go-record" class="record">NEW RECORD</div>
+      <div class="big-score" id="go-score">0</div>
+      <div class="stats">
+        <div><span class="label">WAVE</span><span id="go-wave">1</span></div>
+        <div><span class="label">TIME</span><span id="go-time">0:00</span></div>
+        <div><span class="label">KILLS</span><span id="go-kills">0</span></div>
+        <div><span class="label">LEVEL</span><span id="go-level">1</span></div>
+      </div>
+      <div class="best"><span class="label">BEST</span> <span id="go-best">0</span></div>
+      <div class="row">
+        <button class="btn primary" data-action="restart">Play Again</button>
+        <button class="btn" data-action="menu">Main Menu</button>
+      </div>
+    </div>
+  </section>
+
+  <script src="js/config.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
